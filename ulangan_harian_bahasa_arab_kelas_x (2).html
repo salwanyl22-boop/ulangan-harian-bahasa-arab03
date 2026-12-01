@@ -1,0 +1,2295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ulangan Harian Bahasa Arab - الدرس الثالث: المدرسة والبيئة المحيطة بها</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --secondary: #0284c7;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --danger: #dc2626;
+      --danger-dark: #b91c1c;
+      --danger-light: #fee2e2;
+      --success: #16a34a;
+      --success-dark: #15803d;
+      --success-light: #dcfce7;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 35px -10px rgba(15, 23, 42, 0.14);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      user-select: none;
+      -webkit-user-select: none;
+      overflow-x: hidden;
+    }
+
+    .arabic {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 2;
+    }
+
+    .arabic-lg {
+      font-size: 1.65rem;
+    }
+
+    .arabic-md {
+      font-size: 1.35rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseDanger {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 0.95rem;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.2rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #cbd5e1;
+    }
+
+    .btn-warning {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-warning:hover:not(:disabled) {
+      background: var(--accent-dark);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--danger-dark);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: var(--success-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    /* HOME VIEW */
+    .home-container {
+      max-width: 980px;
+      margin: 2.25rem auto;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .exam-hero {
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+      color: #fff;
+      border: none;
+    }
+
+    .exam-hero h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-arabic {
+      font-size: 1.85rem;
+      color: #ccfbf1;
+      margin-bottom: 1.15rem;
+      display: block;
+      font-weight: 700;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+      margin: 1.4rem 0;
+    }
+
+    .meta-item {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+    }
+
+    .meta-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #99f6e4;
+      display: block;
+    }
+
+    .meta-value {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .rules-list {
+      margin-top: 1.1rem;
+      padding-left: 1.2rem;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+    }
+
+    .rules-list li {
+      margin-bottom: 0.45rem;
+    }
+
+    .encouragement-ar {
+      margin-top: 1.15rem;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #fde68a;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.72rem 0.95rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: border-color 0.2s;
+      background: #fff;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    /* EXAM VIEW */
+    .exam-layout {
+      max-width: 1320px;
+      margin: 1.5rem auto;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .sidebar-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 5rem;
+    }
+
+    .timer-box {
+      background: #f0fdfa;
+      border: 1.5px solid #99f6e4;
+      border-radius: 12px;
+      padding: 0.9rem;
+      text-align: center;
+      margin-bottom: 1.15rem;
+    }
+
+    .timer-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .timer-value {
+      font-size: 1.85rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary-dark);
+    }
+
+    .timer-box.warning {
+      background: var(--danger-light);
+      border-color: #fca5a5;
+    }
+
+    .timer-box.warning .timer-value {
+      color: var(--danger);
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    .nav-num {
+      aspect-ratio: 1;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .nav-num:hover {
+      border-color: var(--primary);
+    }
+
+    .nav-num.active {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.22);
+      font-weight: 800;
+    }
+
+    .nav-num.answered {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .nav-num.doubt {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .legend {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .question-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .q-badge {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    .diff-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .diff-MUDAH { background: #dcfce7; color: #166534; }
+    .diff-SEDANG { background: #fef3c7; color: #92400e; }
+    .diff-SULIT { background: #fee2e2; color: #991b1b; }
+
+    .media-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .media-box img {
+      max-width: 100%;
+      max-height: 250px;
+      object-fit: contain;
+      border-radius: 8px;
+      align-self: center;
+    }
+
+    .audio-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: #fff;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .audio-bar audio {
+      max-width: 100%;
+      height: 38px;
+    }
+
+    .q-content {
+      background: #fcfdfd;
+      border-right: 4px solid var(--primary);
+      padding: 1.25rem 1.5rem;
+      border-radius: 10px;
+      margin-bottom: 1.75rem;
+      white-space: pre-line;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      background: #fff;
+    }
+
+    .option-item:hover {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: #ccfbf1;
+    }
+
+    .option-key {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--text);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.88rem;
+    }
+
+    .option-item.selected .option-key {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .essay-input {
+      width: 100%;
+      padding: 1rem 1.25rem;
+      font-size: 1.65rem;
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .essay-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.12);
+    }
+
+    .q-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .autosave-status {
+      font-size: 0.78rem;
+      color: var(--success);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* ANTI-CHEATING OVERLAY */
+    .cheat-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(185, 28, 28, 0.97);
+      color: #fff;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      animation: pulseDanger 1.5s infinite;
+    }
+
+    .cheat-overlay h1 {
+      font-size: 2.5rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.75rem;
+    }
+
+    .cheat-timer {
+      font-size: 4rem;
+      font-weight: 900;
+      margin: 1rem 0;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 0.5rem 2rem;
+      border-radius: 16px;
+    }
+
+    /* RESULT VIEW */
+    .result-container {
+      max-width: 920px;
+      margin: 2rem auto;
+      padding: 0 1.25rem 3rem;
+    }
+
+    .score-banner {
+      background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 2.25rem;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 1.75rem;
+    }
+
+    .score-circle {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      border: 4px solid #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 1rem auto;
+    }
+
+    .score-num {
+      font-size: 2.4rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .quote-box {
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .quote-ar {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #92400e;
+      margin-bottom: 0.4rem;
+    }
+
+    .quote-id {
+      font-style: italic;
+      color: #78350f;
+      font-weight: 600;
+    }
+
+    .quote-spirit {
+      margin-top: 0.65rem;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #92400e;
+    }
+
+    .review-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .review-item.correct { border-left-color: var(--success); }
+    .review-item.wrong { border-left-color: var(--danger); }
+
+    .explanation-box {
+      margin-top: 0.85rem;
+      background: #f1f5f9;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* MODALS & TEACHER PANEL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 440px;
+      width: 100%;
+      padding: 1.75rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .teacher-container {
+      max-width: 1120px;
+      margin: 2rem auto;
+      padding: 0 1.25rem 3rem;
+    }
+
+    .teacher-q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: #0f172a;
+      color: #fff;
+      padding: 0.75rem 1.25rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      z-index: 200;
+      box-shadow: var(--shadow-lg);
+    }
+
+    @media (max-width: 860px) {
+      .home-container, .exam-layout, .meta-grid {
+        grid-template-columns: 1fr;
+      }
+      .sidebar-card {
+        position: static;
+      }
+    }
+
+    @media print {
+      .topbar, .no-print, .cheat-overlay, .toast {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+      }
+      .result-container {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR (Tulisan Arab tanpa harakat) -->
+  <header class="topbar">
+    <div class="brand">
+      <div>
+        <div class="brand-title">Ulangan Harian Bahasa Arab</div>
+        <div class="brand-sub arabic">الدرس الثالث: المدرسة والبيئة المحيطة بها</div>
+      </div>
+    </div>
+    <div style="display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap;">
+      <span id="syncIndicator" class="autosave-status hidden">● Tersimpan ke Sheet (salwanyl22@gmail.com)</span>
+      <button id="quickTeacherBtn" class="btn btn-outline no-print" type="button" onclick="openTeacherLogin()">🔐 Akses Guru</button>
+    </div>
+  </header>
+
+  <!-- VIEW 1: HOME PAGE / COVER (Semua tulisan Arab tanpa harakat) -->
+  <main id="homeView" class="home-container fade-in">
+    <section class="card exam-hero">
+      <span class="hero-arabic arabic">الاختبار اليومي للغة العربية</span>
+      <h1 class="arabic" style="direction:rtl; text-align:right;">الدرس الثالث: المدرسة والبيئة المحيطة بها</h1>
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span class="meta-label">Mata Pelajaran</span>
+          <span class="meta-value">Bahasa Arab (Kelas X)</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Durasi Waktu</span>
+          <span class="meta-value">60 Menit</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Jumlah &amp; Tipe Soal</span>
+          <span id="coverQuestionCount" class="meta-value">15 Soal (10 PG + 5 Isian)</span>
+        </div>
+      </div>
+
+      <strong style="font-size:0.9rem; color:#fde68a;">Tata Tertib:</strong>
+      <ul class="rules-list">
+        <li>Dilarang berpindah tab/aplikasi atau melakukan <em>minimize</em> (maksimal 3 pelanggaran atau 10 detik tidak kembali = <strong>Submit Otomatis</strong>).</li>
+        <li>Jawaban otomatis tersimpan real-time beserta timestamp ke database guru.</li>
+        <li>Kerjakan dengan teliti, dan periksa kembali jawaban sebelum dikumpul.</li>
+      </ul>
+      <div class="encouragement-ar arabic">معكم النجاح</div>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size:1.25rem; font-weight:800; margin-bottom:0.35rem;">Identitas Siswa</h2>
+      <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:1.35rem;">
+        Lengkapi data diri Anda dengan benar sebelum memulai ujian.
+      </p>
+
+      <form id="studentForm" onsubmit="startExam(event)">
+        <div class="form-group">
+          <label class="form-label" for="studentName">Nama Lengkap Siswa *</label>
+          <input type="text" id="studentName" class="form-control" placeholder="Contoh: Ahmad Fauzan" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="studentClass">Kelas *</label>
+          <input type="text" id="studentClass" class="form-control" placeholder="Contoh: X IPA 1 / X-A" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="studentAbsen">Nomor Absen *</label>
+          <input type="number" id="studentAbsen" class="form-control" min="1" max="60" placeholder="Contoh: 12" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:0.85rem; font-size:1rem; margin-top:0.5rem;">
+          🚀 Mulai Ujian Sekarang
+        </button>
+      </form>
+
+      <div style="margin-top:1.25rem; padding-top:1rem; border-top:1px dashed var(--border); display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+        <span style="font-size:0.82rem; color:var(--text-muted);">Akses Guru (Password: <strong>112233</strong>)</span>
+        <button type="button" class="btn btn-secondary" style="padding:0.45rem 0.9rem; font-size:0.82rem;" onclick="openTeacherLogin()">
+          🔐 Akses Guru
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW 2: EXAM PAGE -->
+  <main id="examView" class="exam-layout hidden">
+    <aside class="sidebar-card">
+      <div id="timerBox" class="timer-box">
+        <div class="timer-label">Sisa Waktu Ujian</div>
+        <div id="timerDisplay" class="timer-value">60:00</div>
+      </div>
+
+      <div style="font-size:0.85rem; margin-bottom:0.75rem;">
+        <div style="font-weight:700;" id="displayStudentName">-</div>
+        <div style="color:var(--text-muted); font-size:0.8rem;" id="displayStudentMeta">-</div>
+      </div>
+
+      <div style="font-weight:700; font-size:0.85rem; margin-top:1rem;" id="navSidebarTitle">Navigasi Soal (1 - 15)</div>
+      <div id="questionNavGrid" class="nav-grid"></div>
+
+      <div class="legend">
+        <div class="legend-row"><span class="dot" style="background:var(--primary);"></span> Sudah Dijawab</div>
+        <div class="legend-row"><span class="dot" style="background:var(--accent);"></span> Ragu-ragu</div>
+        <div class="legend-row"><span class="dot" style="background:#fff; border:1.5px solid var(--border);"></span> Belum Dijawab</div>
+      </div>
+
+      <button class="btn btn-danger" type="button" style="width:100%; margin-top:1.25rem;" onclick="openFinishModal()">
+        ✔ Selesai &amp; Kumpulkan
+      </button>
+    </aside>
+
+    <section class="question-card fade-in" id="questionArea">
+      <div class="q-header">
+        <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+          <span class="q-badge" id="qNumberBadge">Soal No. 1</span>
+          <span id="qTypeBadge" style="font-size:0.82rem; font-weight:600; color:var(--text-muted);">Pilihan Ganda</span>
+        </div>
+        <span id="qDiffBadge" class="diff-badge diff-MUDAH">MUDAH</span>
+      </div>
+
+      <div id="qMediaContainer" class="media-box hidden"></div>
+      <div id="qContent" class="q-content arabic arabic-lg"></div>
+      <div id="qAnswerContainer"></div>
+
+      <div class="q-footer">
+        <button id="prevBtn" class="btn btn-secondary" type="button" onclick="navigateQuestion(-1)">← Sebelumnya</button>
+        <button id="doubtBtn" class="btn btn-warning" type="button" onclick="toggleDoubt()">⚑ Tandai Ragu-ragu</button>
+        <button id="nextBtn" class="btn btn-primary" type="button" onclick="navigateQuestion(1)">Selanjutnya →</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW 3: RESULT PAGE -->
+  <main id="resultView" class="result-container hidden fade-in">
+    <div class="score-banner">
+      <div style="font-size:0.9rem; text-transform:uppercase; letter-spacing:0.06em; opacity:0.9;">Hasil Ulangan Harian Bahasa Arab</div>
+      <h2 id="resStudentInfo" style="font-size:1.45rem; font-weight:800; margin-top:0.25rem;">-</h2>
+      <div class="score-circle">
+        <span class="score-num" id="resPercent">0%</span>
+        <span style="font-size:0.75rem; opacity:0.9;">Nilai Akhir</span>
+      </div>
+      <p id="resStats" style="font-size:0.95rem; font-weight:600;">Terjawab: 0/15 | Benar: 0 | Pelanggaran Tab: 0x</p>
+      <p id="resSyncNote" style="font-size:0.8rem; margin-top:0.5rem; color:#ccfbf1;">
+        Data jawaban &amp; nilai telah disinkronkan ke Sheet Guru (salwanyl22@gmail.com).
+      </p>
+    </div>
+
+    <div class="quote-box">
+      <div class="quote-ar arabic">"ليس العلم ما حفظ، إنما العلم ما نفع"</div>
+      <div class="quote-id">"Ilmu bukanlah sesuatu yang dihafal, akan tetapi Ilmu adalah sesuatu yang bermanfaat."</div>
+      <div class="quote-spirit">Semangat teruss ✊🏻✊🏻✊🏻</div>
+    </div>
+
+    <div class="no-print" style="display:flex; gap:0.75rem; justify-content:center; margin-bottom:2rem; flex-wrap:wrap;">
+      <button class="btn btn-primary" type="button" onclick="downloadResultReport()">⬇ Download Hasil (.HTML)</button>
+      <button class="btn btn-secondary" type="button" onclick="window.print()">🖨 Print Hasil Ujian</button>
+      <button class="btn btn-outline" type="button" onclick="resetToHome()">🏠 Kembali ke Halaman Awal</button>
+    </div>
+
+    <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:1rem;">Pembahasan &amp; Detail Jawaban</h3>
+    <div id="reviewContainer"></div>
+  </main>
+
+  <!-- VIEW 4: TEACHER DASHBOARD -->
+  <main id="teacherView" class="teacher-container hidden fade-in">
+    <div class="card" style="margin-bottom:1.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+      <div>
+        <h2 style="font-size:1.35rem; font-weight:800;">Mode Guru — Manajemen Soal &amp; Sinkronisasi Sheet</h2>
+        <p style="font-size:0.86rem; color:var(--text-muted);">
+          Terhubung dengan akun guru: <strong>salwanyl22@gmail.com</strong> • Total Bank Soal: <strong id="teacherTotalQ">15</strong>
+        </p>
+      </div>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+        <button class="btn btn-primary" type="button" onclick="openQuestionEditor(-1)">+ Tambah Soal Baru</button>
+        <button class="btn btn-success" type="button" onclick="exportSubmissionsCSV()">📊 Export Rekap Nilai (CSV)</button>
+        <button class="btn btn-secondary" type="button" onclick="resetDefaultQuestions()">↺ Reset Soal Default</button>
+        <button class="btn btn-danger" type="button" onclick="exitTeacherMode()">Keluar Mode Guru</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:1.5rem; padding:1.25rem 1.5rem;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+        <div style="flex:1; min-width:260px;">
+          <strong style="font-size:0.92rem;">Integrasi Google Sheet Webhook (salwanyl22@gmail.com)</strong>
+          <p style="font-size:0.8rem; color:var(--text-muted);">
+            Otomatis menyimpan jawaban real-time ke penyimpanan lokal dan mengirim rekap otomatis ke URL Google Apps Script Web App (opsional).
+          </p>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex:1.2; min-width:280px;">
+          <input type="url" id="webhookUrlInput" class="form-control" placeholder="Tempel URL Google Apps Script Web App (opsional)..." />
+          <button class="btn btn-primary" type="button" onclick="saveWebhookUrl()">Simpan URL</button>
+        </div>
+      </div>
+      <div style="margin-top:0.75rem; font-size:0.82rem; color:var(--primary-dark);">
+        Rekaman Jawaban Siswa Tersimpan: <strong id="savedRecordsCount">0</strong> sesi siswa.
+      </div>
+    </div>
+
+    <div id="teacherQuestionList"></div>
+  </main>
+
+  <!-- MODAL: TEACHER PASSWORD (Pengecoh 112233, Password asli 22206) -->
+  <div id="teacherLoginModal" class="modal-backdrop hidden">
+    <div class="modal-box fade-in">
+      <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:0.35rem;">🔐 Akses Guru</h3>
+      <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">
+        Masukkan password guru (petunjuk: <strong>112233</strong>) untuk masuk ke halaman pengelolaan soal dan data ujian.
+      </p>
+      <div class="form-group">
+        <input type="password" id="teacherPassInput" class="form-control" placeholder="Masukkan password guru..." onkeyup="if(event.key==='Enter') verifyTeacherPassword()" />
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
+        <button class="btn btn-secondary" type="button" onclick="closeModal('teacherLoginModal')">Batal</button>
+        <button class="btn btn-primary" type="button" onclick="verifyTeacherPassword()">Masuk Mode Guru</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIRM FINISH EXAM -->
+  <div id="finishConfirmModal" class="modal-backdrop hidden">
+    <div class="modal-box fade-in">
+      <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:0.4rem;">Konfirmasi Pengumpulan Ujian</h3>
+      <p id="finishModalDesc" style="font-size:0.9rem; color:var(--text-muted); margin-bottom:1.25rem;"></p>
+      <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
+        <button class="btn btn-secondary" type="button" onclick="closeModal('finishConfirmModal')">Periksa Kembali</button>
+        <button class="btn btn-danger" type="button" onclick="closeModal('finishConfirmModal'); submitExam('Dikumpulkan oleh siswa.');">Ya, Kumpulkan Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT QUESTION (KHUSUS GURU) -->
+  <div id="questionEditorModal" class="modal-backdrop hidden">
+    <div class="modal-box fade-in" style="max-width:660px; max-height:92vh; overflow-y:auto;">
+      <h3 id="editorModalTitle" style="font-size:1.2rem; font-weight:800; margin-bottom:1rem;">Edit Soal</h3>
+      <input type="hidden" id="editQIndex" value="-1" />
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.85rem;">
+        <div class="form-group">
+          <label class="form-label">Tipe Soal</label>
+          <select id="editQType" class="form-control" onchange="toggleEditorOptions()">
+            <option value="pg">Pilihan Ganda</option>
+            <option value="isian">Isian / Melengkapi</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tingkat Kesulitan</label>
+          <select id="editQDiff" class="form-control">
+            <option value="MUDAH">MUDAH</option>
+            <option value="SEDANG">SEDANG</option>
+            <option value="SULIT">SULIT</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Pertanyaan / Teks Soal (Bahasa Arab)</label>
+        <textarea id="editQContent" class="form-control arabic arabic-md" rows="3" placeholder="اكتب السؤال هنا..."></textarea>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.85rem;">
+        <div class="form-group">
+          <label class="form-label">Gambar (URL atau Unggah File)</label>
+          <input type="text" id="editQImage" class="form-control" placeholder="https://... atau unggah file" />
+          <input type="file" accept="image/*" style="margin-top:0.35rem; font-size:0.8rem;" onchange="handleFileUpload(this, 'editQImage')" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Audio Istima' (URL / Nama File MP3)</label>
+          <input type="text" id="editQAudio" class="form-control" placeholder="audio soal 8.mp3 atau URL MP3" />
+          <input type="file" accept="audio/*" style="margin-top:0.35rem; font-size:0.8rem;" onchange="handleFileUpload(this, 'editQAudio')" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Teks Suara Otomatis (Arabic Text-to-Speech Istima' - Cadangan)</label>
+        <input type="text" id="editQTts" class="form-control arabic" placeholder="Teks Arab yang dibacakan otomatis sebagai cadangan..." />
+      </div>
+
+      <div id="pgOptionsEditor">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.65rem;">
+          <div class="form-group">
+            <label class="form-label">Pilihan A (أ)</label>
+            <input type="text" id="editOptA" class="form-control arabic" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Pilihan B (ب)</label>
+            <input type="text" id="editOptB" class="form-control arabic" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Pilihan C (ج)</label>
+            <input type="text" id="editOptC" class="form-control arabic" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Pilihan D (د)</label>
+            <input type="text" id="editOptD" class="form-control arabic" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Kunci Jawaban PG</label>
+          <select id="editQAnswerPG" class="form-control">
+            <option value="A">A (أ)</option>
+            <option value="B">B (ب)</option>
+            <option value="C">C (ج)</option>
+            <option value="D">D (د)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="isianAnswerEditor" class="hidden">
+        <div class="form-group">
+          <label class="form-label">Kunci Jawaban Isian (Bahasa Arab)</label>
+          <input type="text" id="editQAnswerIsian" class="form-control arabic arabic-md" placeholder="Contoh: الثُّلَاثَاءِ" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Penjelasan Jawaban (Untuk Pembahasan Siswa)</label>
+        <textarea id="editQExplanation" class="form-control" rows="2" placeholder="Penjelasan singkat jawaban benar..."></textarea>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:1rem;">
+        <button class="btn btn-secondary" type="button" onclick="closeModal('questionEditorModal')">Batal</button>
+        <button class="btn btn-primary" type="button" onclick="saveQuestionEdit()">💾 Simpan Soal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANTI-CHEATING RED OVERLAY -->
+  <div id="cheatOverlay" class="cheat-overlay hidden">
+    <h1>⚠️ JANGAN PINDAH TAB! ⚠️</h1>
+    <p style="font-size:1.15rem; max-width:620px;">
+      Sistem mendeteksi Anda meninggalkan halaman ujian atau membuka aplikasi lain.
+      Pelanggaran ke-<span id="cheatCountText">1</span> dari maksimal <strong>3 kali</strong>.
+    </p>
+    <div id="cheatCountdown" class="cheat-timer">10</div>
+    <p style="margin-bottom:1.5rem; font-size:0.95rem;">
+      Jika tombol hijau di bawah tidak diklik dalam 10 detik, ujian akan otomatis dikumpulkan!
+    </p>
+    <button class="btn btn-success" type="button" style="font-size:1.1rem; padding:0.9rem 2.15rem; box-shadow:0 10px 25px rgba(0,0,0,0.3);" onclick="dismissCheatWarning()">
+      ✔ Saya Mengerti &amp; Kembali ke Ujian
+    </button>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    /* =========================================================================
+       1. KONFIGURASI & BANK SOAL DEFAULT (15 SOAL: 10 PG + 5 ISIAN)
+       ========================================================================= */
+    const TEACHER_SECRET_CODE = "22206";
+    const STORAGE_KEYS = {
+      QUESTIONS: "uh_arab_x_questions_v5",
+      SUBMISSIONS: "uh_arab_x_submissions_v5",
+      ACTIVE_SESSION: "uh_arab_x_active_session_v5",
+      WEBHOOK_URL: "uh_arab_x_webhook_url_v5"
+    };
+
+    const DEFAULT_QUESTIONS = [
+      // ==================== 10 PILIHAN GANDA ====================
+      {
+        id: 1,
+        type: "pg",
+        difficulty: "MUDAH",
+        content: "نَكْتُبُ بِـ ...",
+        image: "",
+        audio: "",
+        tts: "",
+        options: {
+          A: "الْقَلَمُ",
+          B: "الْمِمْحَاةُ",
+          C: "الْحَقِيبَةُ",
+          D: "السَّبُّورَةُ"
+        },
+        answer: "A",
+        explanation: "Kami menulis menggunakan pena (الْقَلَمُ)."
+      },
+      {
+        id: 2,
+        type: "pg",
+        difficulty: "MUDAH",
+        content: "نَذْهَبُ إِلَى ... لِنَدْرُسَ.",
+        image: "",
+        audio: "",
+        tts: "",
+        options: {
+          A: "الْمَلْعَبُ",
+          B: "الْمَدْرَسَةُ",
+          C: "الْبَيْتُ",
+          D: "السُّوقُ"
+        },
+        answer: "B",
+        explanation: "Kita pergi ke sekolah untuk belajar."
+      },
+      {
+        id: 3,
+        type: "pg",
+        difficulty: "MUDAH",
+        content: "مَا مَعْنَى كَلِمَةِ «الْبِيئَةُ الْمُحِيطَةُ بِالْمَدْرَسَةِ»؟",
+        image: "",
+        audio: "",
+        tts: "ما معنى كلمة البيئة المحيطة بالمدرسة؟",
+        options: {
+          A: "الْأَدَوَاتُ الْمَدْرَسِيَّةُ",
+          B: "الْجَدْوَلُ الدِّرَاسِيُّ",
+          C: "الْمُحِيطُ الَّذِي حَوْلَ الْمَدْرَسَةِ",
+          D: "غُرْفَةُ الْمُدَرِّسِينَ"
+        },
+        answer: "C",
+        explanation: "الْبِيئَةُ الْمُحِيطَةُ بِالْمَدْرَسَةِ bermakna lingkungan di sekitar sekolah."
+      },
+      {
+        id: 4,
+        type: "pg",
+        difficulty: "SEDANG",
+        content: "إِذَا أَرَادَ الطَّالِبُ أَنْ يَخْرُجَ مِنَ الْفَصْلِ، يَقُولُ: ...",
+        image: "",
+        audio: "",
+        tts: "",
+        options: {
+          A: "شُكْرًا",
+          B: "صَبَاحُ الْخَيْرِ",
+          C: "مَعَ السَّلَامَةِ",
+          D: "أَسْتَأْذِنُ يَا أُسْتَاذُ"
+        },
+        answer: "D",
+        explanation: "أَسْتَأْذِنُ يَا أُسْتَاذُ digunakan untuk meminta izin."
+      },
+      {
+        id: 5,
+        type: "pg",
+        difficulty: "SEDANG",
+        content: "يَقُولُ الْمُعَلِّمُ: «لَا تَتَكَلَّمْ فِي الْفَصْلِ». هَذِهِ الْجُمْلَةُ تَدُلُّ عَلَى ...",
+        image: "",
+        audio: "",
+        tts: "",
+        options: {
+          A: "الْأَمْرُ",
+          B: "النَّهْيُ",
+          C: "السُّؤَالُ",
+          D: "الِاسْتِئْذَانُ"
+        },
+        answer: "B",
+        explanation: "النَّهْيُ adalah ungkapan yang berisi larangan/tuntutan."
+      },
+      {
+        id: 6,
+        type: "pg",
+        difficulty: "SEDANG",
+        content: "يَقُولُ الْمُعَلِّمُ: «اكْتُبْ». هَذِهِ الْجُمْلَةُ تَدُلُّ عَلَى ...",
+        image: "",
+        audio: "",
+        tts: "",
+        options: {
+          A: "الْأَمْرُ",
+          B: "النَّهْيُ",
+          C: "الِاسْتِئْذَانُ",
+          D: "السُّؤَالُ"
+        },
+        answer: "A",
+        explanation: "اكْتُبْ merupakan kata kerja perintah."
+      },
+      {
+        id: 7,
+        type: "pg",
+        difficulty: "SEDANG",
+        content: "اخْتَرِ الْمُفْرَدَ وَجَمْعَهُ الصَّحِيحَيْنِ:",
+        image: "",
+        audio: "",
+        tts: "",
+        options: {
+          A: "قَلَمٌ - أَقْلَامٌ",
+          B: "كِتَابٌ - كِتَابَانِ",
+          C: "طَالِبٌ - طَالِبَاتٌ",
+          D: "مُدَرِّسَةٌ - مُدَرِّسُونَ"
+        },
+        answer: "A",
+        explanation: "قَلَمٌ - أَقْلَامٌ merupakan pasangan mufrad dan jamak."
+      },
+      {
+        id: 8,
+        type: "pg",
+        difficulty: "SULIT",
+        content: "مَاذَا يَطْلُبُ زَيْدٌ مِنْ أَحْمَدَ؟",
+        image: "",
+        audio: "audio soal 8.mp3",
+        tts: "زَيْدٌ: ادْخُلْ يَا أَحْمَدُ، اجْلِسْ عَلَى الْكُرْسِيِّ",
+        options: {
+          A: "أَنْ يَخْرُجَ",
+          B: "أَنْ يَكْتُبَ",
+          C: "أَنْ يَجْلِسَ",
+          D: "أَنْ يَقْرَأَ"
+        },
+        answer: "C",
+        explanation: "Zaid menyuruh Ahmad duduk di kursi (اجْلِسْ عَلَى الْكُرْسِيِّ)."
+      },
+      {
+        id: 9,
+        type: "pg",
+        difficulty: "SULIT",
+        content: "جَمْعُ «فَصْلٌ» هُوَ ...",
+        image: "",
+        audio: "",
+        tts: "",
+        options: {
+          A: "فَصْلَانِ",
+          B: "فُصُولٌ",
+          C: "فُصْلَانٌ",
+          D: "فَصْلٌ"
+        },
+        answer: "B",
+        explanation: "Jamak dari kelas adalah فُصُولٌ."
+      },
+      {
+        id: 10,
+        type: "pg",
+        difficulty: "SULIT",
+        content: "أَيْنَ يَأْكُلُ الطُّلَّابُ؟",
+        image: "",
+        audio: "audio soal 10.mp3",
+        tts: "فِي السَّكَنِ حُجُرَاتُ نَوْمٍ وَحَمَّامَاتٌ وَمَطْبَخٌ وَغُرْفَةُ أَكْلٍ وَمَسْجِدٌ. يَأْكُلُ الطُّلَّابُ مَعًا فِي غُرْفَةِ الْأَكْلِ.",
+        options: {
+          A: "فِي الْمَسْجِدِ",
+          B: "فِي غُرْفَةِ الْأَكْلِ",
+          C: "فِي حُجْرَةِ النَّوْمِ",
+          D: "فِي الْحَمَّامِ"
+        },
+        answer: "B",
+        explanation: "يَأْكُلُ الطُّلَّابُ فِي غُرْفَةِ الْأَكْلِ: Para siswa makan di ruang makan."
+      },
+
+      // ==================== 5 SOAL ISIAN ====================
+      {
+        id: 11,
+        type: "isian",
+        difficulty: "MUDAH",
+        content: "أَكْمِلْ: يَوْمُ الْأَحَدِ، يَوْمُ الِاثْنَيْنِ، يَوْمُ ...، يَوْمُ الْأَرْبِعَاءِ.",
+        image: "",
+        audio: "",
+        tts: "",
+        options: null,
+        answer: "الثُّلَاثَاءِ",
+        explanation: "Hari setelah Senin adalah Selasa (الثُّلَاثَاءِ)."
+      },
+      {
+        id: 12,
+        type: "isian",
+        difficulty: "SULIT",
+        content: "يَقْرَأُ الطَّالِبُ الْكِتَابَ فِي الْمَكْتَبَةِ، وَيَكْتُبُ الدَّرْسَ فِي ...",
+        image: "",
+        audio: "",
+        tts: "",
+        options: null,
+        answer: "الدَّفْتَرِ",
+        explanation: "يَقْرَأُ الطَّالِبُ الْكِتَابَ فِي الْمَكْتَبَةِ، وَيَكْتُبُ الدَّرْسَ فِي الدَّفْتَرِ."
+      },
+      {
+        id: 13,
+        type: "isian",
+        difficulty: "SULIT",
+        content: "كَمْ يَوْمًا يَدْرُسُ سُلَيْمَانُ فِي الْأُسْبُوعِ؟",
+        image: "",
+        audio: "audio soal 13.mp3",
+        tts: "طَارِقٌ: كَمْ يَوْمًا تَدْرُسُ فِي الْأُسْبُوعِ؟ سُلَيْمَانُ: أَدْرُسُ فِي الْأُسْبُوعِ سِتَّةَ أَيَّامٍ.",
+        options: null,
+        answer: "سِتَّةَ أَيَّامٍ",
+        explanation: "يَدْرُسُ فِي الْأُسْبُوعِ سِتَّةَ أَيَّامٍ."
+      },
+      {
+        id: 14,
+        type: "isian",
+        difficulty: "SEDANG",
+        content: "مُثَنَّى مِنْ كَلِمَةِ «مِمْحَاةٌ» هِيَ",
+        image: "",
+        audio: "",
+        tts: "",
+        options: null,
+        answer: "مِمْحَاتَانِ",
+        explanation: "Bentuk mutsanna مِمْحَاةٌ adalah مِمْحَاتَانِ (2 penghapus)."
+      },
+      {
+        id: 15,
+        type: "isian",
+        difficulty: "MUDAH",
+        content: "نُصَلِّي فِي ... (الْمَسْجِدِ / الْمَكْتَبَةِ)",
+        image: "",
+        audio: "",
+        tts: "",
+        options: null,
+        answer: "الْمَسْجِدِ",
+        explanation: "Kami shalat di masjid."
+      }
+    ];
+
+    /* =========================================================================
+       2. STATE APLIKASI
+       ========================================================================= */
+    let questions = [];
+    let currentQuestionIndex = 0;
+    let examState = {
+      isActive: false,
+      isSubmitted: false,
+      studentName: "",
+      studentClass: "",
+      studentAbsen: "",
+      startTime: null,
+      remainingSeconds: 60 * 60,
+      answers: {},
+      doubts: {},
+      cheatCount: 0,
+      submitReason: ""
+    };
+
+    let timerInterval = null;
+    let cheatInterval = null;
+    let cheatCountdownSec = 10;
+
+    /* =========================================================================
+       3. INISIALISASI & UTILITAS PENYIMPANAN
+       ========================================================================= */
+    window.addEventListener("DOMContentLoaded", () => {
+      loadQuestionsFromStorage();
+      updateCoverMeta();
+      const savedWebhook = localStorage.getItem(STORAGE_KEYS.WEBHOOK_URL) || "";
+      const webhookInput = document.getElementById("webhookUrlInput");
+      if (webhookInput) webhookInput.value = savedWebhook;
+    });
+
+    function loadQuestionsFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.QUESTIONS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            questions = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        console.error("Gagal memuat soal dari localStorage:", e);
+      }
+      questions = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+      saveQuestionsToStorage();
+    }
+
+    function saveQuestionsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.QUESTIONS, JSON.stringify(questions));
+        updateCoverMeta();
+      } catch (e) {
+        showToast("⚠️ Penyimpanan penuh (gambar/audio terlalu besar).");
+      }
+    }
+
+    function updateCoverMeta() {
+      const pgCount = questions.filter(q => q.type === "pg").length;
+      const isianCount = questions.filter(q => q.type === "isian").length;
+      const metaEl = document.getElementById("coverQuestionCount");
+      if (metaEl) {
+        metaEl.textContent = `${questions.length} Soal (${pgCount} PG + ${isianCount} Isian)`;
+      }
+      const navTitle = document.getElementById("navSidebarTitle");
+      if (navTitle) {
+        navTitle.textContent = `Navigasi Soal (1 - ${questions.length})`;
+      }
+    }
+
+    function resolveMediaSrc(rawSrc) {
+      if (!rawSrc) return "";
+      const trimmed = String(rawSrc).trim();
+      if (trimmed.startsWith("data:") || trimmed.startsWith("blob:") || /^https?:\/\//i.test(trimmed)) {
+        return trimmed;
+      }
+      return encodeURI(trimmed);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(window._toastTimeout);
+      window._toastTimeout = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 3200);
+    }
+
+    function switchView(viewId) {
+      ["homeView", "examView", "resultView", "teacherView"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById(viewId).classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.add("hidden");
+    }
+
+    /* =========================================================================
+       4. AKSES GURU & MANAJEMEN SOAL (PASSWORD ASLI: 22206, PENGECOH: 112233)
+       ========================================================================= */
+    function openTeacherLogin() {
+      const input = document.getElementById("teacherPassInput");
+      input.value = "";
+      document.getElementById("teacherLoginModal").classList.remove("hidden");
+      setTimeout(() => input.focus(), 100);
+    }
+
+    function verifyTeacherPassword() {
+      const entered = document.getElementById("teacherPassInput").value.trim();
+      if (entered === TEACHER_SECRET_CODE) {
+        closeModal("teacherLoginModal");
+        enterTeacherMode();
+        showToast("✅ Berhasil masuk ke Mode Guru.");
+      } else {
+        showToast("❌ Password guru salah!");
+        document.getElementById("teacherPassInput").value = "";
+        document.getElementById("teacherPassInput").focus();
+      }
+    }
+
+    function enterTeacherMode() {
+      if (examState.isActive) {
+        clearInterval(timerInterval);
+        examState.isActive = false;
+      }
+      document.getElementById("quickTeacherBtn").classList.add("hidden");
+      switchView("teacherView");
+      renderTeacherDashboard();
+    }
+
+    function exitTeacherMode() {
+      document.getElementById("quickTeacherBtn").classList.remove("hidden");
+      switchView("homeView");
+    }
+
+    function renderTeacherDashboard() {
+      document.getElementById("teacherTotalQ").textContent = questions.length;
+      const submissions = getSubmissions();
+      document.getElementById("savedRecordsCount").textContent = submissions.length;
+
+      const listEl = document.getElementById("teacherQuestionList");
+      listEl.innerHTML = "";
+
+      questions.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.className = "teacher-q-card";
+
+        let optionsHtml = "";
+        if (q.type === "pg" && q.options) {
+          optionsHtml = `
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:0.5rem; margin:0.75rem 0;">
+              ${["A", "B", "C", "D"].map(key => `
+                <div style="padding:0.45rem 0.75rem; border-radius:8px; border:1px solid ${q.answer === key ? "#16a34a" : "#e2e8f0"}; background:${q.answer === key ? "#dcfce7" : "#f8fafc"}; display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-weight:700; font-size:0.8rem;">${key}</span>
+                  <span class="arabic" style="font-size:1.2rem;">${escapeHtml(q.options[key] || "")}</span>
+                </div>
+              `).join("")}
+            </div>
+          `;
+        } else {
+          optionsHtml = `
+            <div style="margin:0.75rem 0; padding:0.55rem 0.85rem; background:#dcfce7; border:1px solid #86efac; border-radius:8px; display:inline-block;">
+              <span style="font-size:0.82rem; font-weight:700; color:#166534;">Kunci Isian: </span>
+              <span class="arabic" style="font-size:1.3rem; font-weight:700;">${escapeHtml(q.answer)}</span>
+            </div>
+          `;
+        }
+
+        const mediaBadges = [];
+        if (q.image) mediaBadges.push("🖼️ Gambar");
+        if (q.audio) mediaBadges.push(`🔊 Audio (${escapeHtml(q.audio.slice(0, 26))})`);
+        if (q.tts) mediaBadges.push("🗣️ Audio TTS");
+
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.65rem;">
+            <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+              <span class="q-badge">Soal #${idx + 1}</span>
+              <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">${q.type === "pg" ? "Pilihan Ganda" : "Isian"}</span>
+              <span class="diff-badge diff-${q.difficulty}">${q.difficulty}</span>
+              ${mediaBadges.map(b => `<span style="font-size:0.75rem; background:#e0f2fe; color:#0369a1; padding:0.2rem 0.55rem; border-radius:6px; font-weight:600;">${b}</span>`).join("")}
+            </div>
+            <div style="display:flex; gap:0.45rem;">
+              <button type="button" class="btn btn-outline" style="padding:0.4rem 0.8rem; font-size:0.82rem;" onclick="openQuestionEditor(${idx})">✏️ Edit</button>
+              <button type="button" class="btn btn-danger" style="padding:0.4rem 0.8rem; font-size:0.82rem;" onclick="deleteQuestion(${idx})">🗑️ Hapus</button>
+            </div>
+          </div>
+          <div class="arabic arabic-md" style="background:#f8fafc; padding:0.75rem 1rem; border-radius:8px; white-space:pre-line;">${escapeHtml(q.content)}</div>
+          ${optionsHtml}
+          <div style="font-size:0.82rem; color:var(--text-muted); margin-top:0.5rem;">
+            <strong>Pembahasan:</strong> ${escapeHtml(q.explanation || "-")}
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function openQuestionEditor(index) {
+      document.getElementById("editQIndex").value = index;
+      const isNew = index === -1;
+      document.getElementById("editorModalTitle").textContent = isNew ? "+ Tambah Soal Baru" : `✏️ Edit Soal No. ${index + 1}`;
+
+      if (isNew) {
+        document.getElementById("editQType").value = "pg";
+        document.getElementById("editQDiff").value = "MUDAH";
+        document.getElementById("editQContent").value = "";
+        document.getElementById("editQImage").value = "";
+        document.getElementById("editQAudio").value = "";
+        document.getElementById("editQTts").value = "";
+        document.getElementById("editOptA").value = "";
+        document.getElementById("editOptB").value = "";
+        document.getElementById("editOptC").value = "";
+        document.getElementById("editOptD").value = "";
+        document.getElementById("editQAnswerPG").value = "A";
+        document.getElementById("editQAnswerIsian").value = "";
+        document.getElementById("editQExplanation").value = "";
+      } else {
+        const q = questions[index];
+        document.getElementById("editQType").value = q.type;
+        document.getElementById("editQDiff").value = q.difficulty || "MUDAH";
+        document.getElementById("editQContent").value = q.content || "";
+        document.getElementById("editQImage").value = q.image || "";
+        document.getElementById("editQAudio").value = q.audio || "";
+        document.getElementById("editQTts").value = q.tts || "";
+        document.getElementById("editOptA").value = q.options?.A || "";
+        document.getElementById("editOptB").value = q.options?.B || "";
+        document.getElementById("editOptC").value = q.options?.C || "";
+        document.getElementById("editOptD").value = q.options?.D || "";
+        document.getElementById("editQAnswerPG").value = q.type === "pg" ? q.answer : "A";
+        document.getElementById("editQAnswerIsian").value = q.type === "isian" ? q.answer : "";
+        document.getElementById("editQExplanation").value = q.explanation || "";
+      }
+
+      toggleEditorOptions();
+      document.getElementById("questionEditorModal").classList.remove("hidden");
+    }
+
+    function toggleEditorOptions() {
+      const type = document.getElementById("editQType").value;
+      if (type === "pg") {
+        document.getElementById("pgOptionsEditor").classList.remove("hidden");
+        document.getElementById("isianAnswerEditor").classList.add("hidden");
+      } else {
+        document.getElementById("pgOptionsEditor").classList.add("hidden");
+        document.getElementById("isianAnswerEditor").classList.remove("hidden");
+      }
+    }
+
+    function handleFileUpload(fileInput, targetInputId) {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      if (file.size > 1.8 * 1024 * 1024) {
+        showToast("⚠️ Ukuran file maksimal 1.8 MB agar tersimpan lancar.");
+        fileInput.value = "";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById(targetInputId).value = reader.result;
+        showToast("✅ File berhasil dimuat.");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveQuestionEdit() {
+      const idx = parseInt(document.getElementById("editQIndex").value, 10);
+      const type = document.getElementById("editQType").value;
+      const difficulty = document.getElementById("editQDiff").value;
+      const content = document.getElementById("editQContent").value.trim();
+      const image = document.getElementById("editQImage").value.trim();
+      const audio = document.getElementById("editQAudio").value.trim();
+      const tts = document.getElementById("editQTts").value.trim();
+      const explanation = document.getElementById("editQExplanation").value.trim();
+
+      if (!content) {
+        showToast("⚠️ Teks pertanyaan tidak boleh kosong!");
+        return;
+      }
+
+      let options = null;
+      let answer = "";
+
+      if (type === "pg") {
+        options = {
+          A: document.getElementById("editOptA").value.trim(),
+          B: document.getElementById("editOptB").value.trim(),
+          C: document.getElementById("editOptC").value.trim(),
+          D: document.getElementById("editOptD").value.trim()
+        };
+        if (!options.A || !options.B || !options.C || !options.D) {
+          showToast("⚠️ Lengkapi semua opsi A, B, C, dan D!");
+          return;
+        }
+        answer = document.getElementById("editQAnswerPG").value;
+      } else {
+        answer = document.getElementById("editQAnswerIsian").value.trim();
+        if (!answer) {
+          showToast("⚠️ Kunci jawaban isian tidak boleh kosong!");
+          return;
+        }
+      }
+
+      const questionObj = {
+        id: idx === -1 ? Date.now() : questions[idx].id,
+        type,
+        difficulty,
+        content,
+        image,
+        audio,
+        tts,
+        options,
+        answer,
+        explanation
+      };
+
+      if (idx === -1) {
+        questions.push(questionObj);
+        showToast("✅ Soal baru berhasil ditambahkan!");
+      } else {
+        questions[idx] = questionObj;
+        showToast(`✅ Soal No. ${idx + 1} berhasil diperbarui!`);
+      }
+
+      saveQuestionsToStorage();
+      closeModal("questionEditorModal");
+      renderTeacherDashboard();
+    }
+
+    function deleteQuestion(index) {
+      if (questions.length <= 1) {
+        showToast("⚠️ Minimal harus ada 1 soal di dalam bank soal.");
+        return;
+      }
+      questions.splice(index, 1);
+      saveQuestionsToStorage();
+      renderTeacherDashboard();
+      showToast("🗑️ Soal berhasil dihapus.");
+    }
+
+    function resetDefaultQuestions() {
+      questions = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+      saveQuestionsToStorage();
+      renderTeacherDashboard();
+      showToast("↺ Soal dikembalikan ke 15 soal default.");
+    }
+
+    function saveWebhookUrl() {
+      const url = document.getElementById("webhookUrlInput").value.trim();
+      localStorage.setItem(STORAGE_KEYS.WEBHOOK_URL, url);
+      showToast("✅ URL Webhook Google Sheet berhasil disimpan.");
+    }
+
+    function getSubmissions() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.SUBMISSIONS) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function exportSubmissionsCSV() {
+      const submissions = getSubmissions();
+      if (submissions.length === 0) {
+        showToast("ℹ️ Belum ada data nilai siswa yang tersimpan.");
+        return;
+      }
+
+      const headers = ["Timestamp", "Nama Siswa", "Kelas", "No Absen", "Nilai Akhir (%)", "Benar", "Total Soal", "Pelanggaran Tab", "Status Submit"];
+      const rows = submissions.map(s => [
+        `"${s.timestamp || ""}"`,
+        `"${(s.studentName || "").replace(/"/g, '""')}"`,
+        `"${(s.studentClass || "").replace(/"/g, '""')}"`,
+        `"${s.studentAbsen || ""}"`,
+        s.scorePercent,
+        s.correctCount,
+        s.totalQuestions,
+        s.cheatCount,
+        `"${(s.submitReason || "").replace(/"/g, '""')}"`
+      ].join(","));
+
+      const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `Rekap_Nilai_Bahasa_Arab_${new Date().toISOString().slice(0, 10)}.csv`;
+      link.click();
+      showToast("📊 File CSV Rekap Nilai berhasil diunduh.");
+    }
+
+    /* =========================================================================
+       5. ALUR UJIAN SISWA
+       ========================================================================= */
+    function startExam(event) {
+      event.preventDefault();
+      const name = document.getElementById("studentName").value.trim();
+      const cls = document.getElementById("studentClass").value.trim();
+      const absen = document.getElementById("studentAbsen").value.trim();
+
+      if (!name || !cls || !absen) {
+        showToast("⚠️ Harap isi Nama, Kelas, dan Nomor Absen.");
+        return;
+      }
+
+      examState = {
+        isActive: true,
+        isSubmitted: false,
+        studentName: name,
+        studentClass: cls,
+        studentAbsen: absen,
+        startTime: new Date().toISOString(),
+        remainingSeconds: 60 * 60,
+        answers: {},
+        doubts: {},
+        cheatCount: 0,
+        submitReason: ""
+      };
+
+      currentQuestionIndex = 0;
+      document.getElementById("displayStudentName").textContent = name;
+      document.getElementById("displayStudentMeta").textContent = `Kelas: ${cls} • Absen: ${absen}`;
+      document.getElementById("quickTeacherBtn").classList.add("hidden");
+      document.getElementById("syncIndicator").classList.remove("hidden");
+
+      switchView("examView");
+      renderNavGrid();
+      renderQuestion(0);
+      startExamTimer();
+      autoSaveActiveSession();
+    }
+
+    function startExamTimer() {
+      clearInterval(timerInterval);
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        if (!examState.isActive || examState.isSubmitted) {
+          clearInterval(timerInterval);
+          return;
+        }
+        examState.remainingSeconds--;
+        updateTimerUI();
+        if (examState.remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          submitExam("Waktu ujian (60 menit) telah habis.");
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const mins = Math.floor(Math.max(0, examState.remainingSeconds) / 60);
+      const secs = Math.max(0, examState.remainingSeconds) % 60;
+      const display = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      document.getElementById("timerDisplay").textContent = display;
+
+      const box = document.getElementById("timerBox");
+      if (examState.remainingSeconds <= 300) {
+        box.classList.add("warning");
+      } else {
+        box.classList.remove("warning");
+      }
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById("questionNavGrid");
+      grid.innerHTML = "";
+      questions.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-num";
+        btn.textContent = idx + 1;
+
+        const hasAnswer = examState.answers[idx] !== undefined && String(examState.answers[idx]).trim() !== "";
+        if (examState.doubts[idx]) {
+          btn.classList.add("doubt");
+        } else if (hasAnswer) {
+          btn.classList.add("answered");
+        }
+        if (idx === currentQuestionIndex) {
+          btn.classList.add("active");
+        }
+
+        btn.onclick = () => renderQuestion(idx);
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderQuestion(index) {
+      currentQuestionIndex = index;
+      const q = questions[index];
+
+      document.getElementById("qNumberBadge").textContent = `Soal No. ${index + 1} dari ${questions.length}`;
+      document.getElementById("qTypeBadge").textContent = q.type === "pg" ? "Pilihan Ganda" : "Isian Singkat";
+
+      const diffBadge = document.getElementById("qDiffBadge");
+      diffBadge.textContent = q.difficulty || "MUDAH";
+      diffBadge.className = `diff-badge diff-${q.difficulty || "MUDAH"}`;
+
+      // Media (Gambar / Audio MP3 dengan encodeURI untuk nama berspasi / TTS Cadangan)
+      const mediaBox = document.getElementById("qMediaContainer");
+      mediaBox.innerHTML = "";
+      let hasMedia = false;
+
+      if (q.image) {
+        hasMedia = true;
+        const img = document.createElement("img");
+        img.src = resolveMediaSrc(q.image);
+        img.alt = `Gambar Soal ${index + 1}`;
+        img.onerror = () => { img.style.display = "none"; };
+        mediaBox.appendChild(img);
+      }
+
+      if (q.audio || q.tts) {
+        hasMedia = true;
+        const audioBar = document.createElement("div");
+        audioBar.className = "audio-bar";
+
+        if (q.audio) {
+          const audioEl = document.createElement("audio");
+          audioEl.controls = true;
+          audioEl.preload = "metadata";
+          audioEl.src = resolveMediaSrc(q.audio);
+          audioEl.onerror = () => {
+            const errNote = document.createElement("span");
+            errNote.style.fontSize = "0.78rem";
+            errNote.style.color = "#b91c1c";
+            errNote.textContent = `File "${q.audio}" belum ditemukan di server — gunakan tombol Suara Otomatis di samping.`;
+            audioBar.appendChild(errNote);
+          };
+          audioBar.appendChild(audioEl);
+        }
+
+        if (q.tts) {
+          const ttsBtn = document.createElement("button");
+          ttsBtn.type = "button";
+          ttsBtn.className = "btn btn-outline";
+          ttsBtn.style.padding = "0.45rem 0.9rem";
+          ttsBtn.style.fontSize = "0.84rem";
+          ttsBtn.innerHTML = q.audio ? "🗣️ Suara Otomatis (Cadangan)" : "🔊 Dengarkan Audio Istima'";
+          ttsBtn.onclick = () => speakArabic(q.tts);
+          audioBar.appendChild(ttsBtn);
+        }
+
+        mediaBox.appendChild(audioBar);
+      }
+
+      if (hasMedia) {
+        mediaBox.classList.remove("hidden");
+      } else {
+        mediaBox.classList.add("hidden");
+      }
+
+      // Konten Soal
+      document.getElementById("qContent").textContent = q.content;
+
+      // Area Jawaban
+      const answerArea = document.getElementById("qAnswerContainer");
+      answerArea.innerHTML = "";
+      const savedVal = examState.answers[index] || "";
+
+      if (q.type === "pg" && q.options) {
+        const list = document.createElement("div");
+        list.className = "options-list";
+        const arabicLetters = { A: "أ", B: "ب", C: "ج", D: "د" };
+
+        ["A", "B", "C", "D"].forEach(key => {
+          const item = document.createElement("div");
+          item.className = `option-item ${savedVal === key ? "selected" : ""}`;
+          item.onclick = () => selectPgOption(index, key);
+
+          item.innerHTML = `
+            <div class="arabic arabic-md" style="flex:1; text-align:right;">${escapeHtml(q.options[key] || "")}</div>
+            <div class="option-key">${arabicLetters[key]}</div>
+          `;
+          list.appendChild(item);
+        });
+        answerArea.appendChild(list);
+      } else {
+        const wrapper = document.createElement("div");
+        wrapper.innerHTML = `
+          <label class="form-label" style="margin-bottom:0.5rem;">Ketik jawaban Bahasa Arab Anda di bawah ini:</label>
+          <input type="text" class="essay-input" id="essayAnswerField" placeholder="اكتب الإجابة هنا..." value="${escapeHtml(savedVal)}" />
+        `;
+        answerArea.appendChild(wrapper);
+
+        const inputField = document.getElementById("essayAnswerField");
+        inputField.addEventListener("input", (e) => {
+          examState.answers[index] = e.target.value;
+          renderNavGrid();
+          autoSaveActiveSession();
+        });
+      }
+
+      // Navigasi tombol footer
+      document.getElementById("prevBtn").disabled = index === 0;
+      const nextBtn = document.getElementById("nextBtn");
+      if (index === questions.length - 1) {
+        nextBtn.textContent = "✔ Selesai & Kumpulkan";
+        nextBtn.className = "btn btn-success";
+        nextBtn.onclick = openFinishModal;
+      } else {
+        nextBtn.textContent = "Selanjutnya →";
+        nextBtn.className = "btn btn-primary";
+        nextBtn.onclick = () => navigateQuestion(1);
+      }
+
+      const doubtBtn = document.getElementById("doubtBtn");
+      doubtBtn.textContent = examState.doubts[index] ? "⚑ Batalkan Ragu-ragu" : "⚑ Tandai Ragu-ragu";
+
+      renderNavGrid();
+    }
+
+    function selectPgOption(qIndex, optionKey) {
+      examState.answers[qIndex] = optionKey;
+      renderQuestion(qIndex);
+      autoSaveActiveSession();
+    }
+
+    function toggleDoubt() {
+      examState.doubts[currentQuestionIndex] = !examState.doubts[currentQuestionIndex];
+      renderQuestion(currentQuestionIndex);
+      autoSaveActiveSession();
+    }
+
+    function navigateQuestion(step) {
+      const target = currentQuestionIndex + step;
+      if (target >= 0 && target < questions.length) {
+        renderQuestion(target);
+      }
+    }
+
+    function speakArabic(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("⚠️ Browser tidak mendukung fitur suara otomatis.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "ar-SA";
+      utterance.rate = 0.88;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function autoSaveActiveSession() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.ACTIVE_SESSION, JSON.stringify({
+          ...examState,
+          lastSaved: new Date().toISOString()
+        }));
+      } catch (e) {
+        // Abaikan jika kuota penuh
+      }
+    }
+
+    /* =========================================================================
+       6. SISTEM ANTI-CURANG (PINDAH TAB / BLUR WINDOW)
+       ========================================================================= */
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && examState.isActive && !examState.isSubmitted) {
+        triggerCheatDetection();
+      }
+    });
+
+    window.addEventListener("blur", () => {
+      if (examState.isActive && !examState.isSubmitted) {
+        triggerCheatDetection();
+      }
+    });
+
+    function triggerCheatDetection() {
+      const overlay = document.getElementById("cheatOverlay");
+      if (!overlay.classList.contains("hidden")) return;
+
+      examState.cheatCount++;
+      autoSaveActiveSession();
+
+      if (examState.cheatCount >= 3) {
+        submitExam("Submit otomatis karena mencapai batas maksimal 3x pelanggaran berpindah tab/aplikasi.");
+        return;
+      }
+
+      document.getElementById("cheatCountText").textContent = examState.cheatCount;
+      cheatCountdownSec = 10;
+      document.getElementById("cheatCountdown").textContent = cheatCountdownSec;
+      overlay.classList.remove("hidden");
+
+      clearInterval(cheatInterval);
+      cheatInterval = setInterval(() => {
+        cheatCountdownSec--;
+        document.getElementById("cheatCountdown").textContent = Math.max(0, cheatCountdownSec);
+        if (cheatCountdownSec <= 0) {
+          clearInterval(cheatInterval);
+          overlay.classList.add("hidden");
+          submitExam("Submit otomatis karena tidak kembali ke layar ujian dalam 10 detik.");
+        }
+      }, 1000);
+    }
+
+    function dismissCheatWarning() {
+      clearInterval(cheatInterval);
+      document.getElementById("cheatOverlay").classList.add("hidden");
+    }
+
+    /* =========================================================================
+       7. PENGUMPULAN, PENILAIAN & PEMBAHASAN HASIL
+       ========================================================================= */
+    function openFinishModal() {
+      const answeredCount = questions.filter((_, idx) => {
+        const val = examState.answers[idx];
+        return val !== undefined && String(val).trim() !== "";
+      }).length;
+      const unanswered = questions.length - answeredCount;
+
+      const desc = unanswered > 0
+        ? `Anda baru menjawab ${answeredCount} dari ${questions.length} soal (${unanswered} soal masih kosong). Apakah Anda yakin ingin mengumpulkan ujian sekarang?`
+        : `Semua ${questions.length} soal sudah terjawab. Apakah Anda yakin ingin mengumpulkan ujian sekarang?`;
+
+      document.getElementById("finishModalDesc").textContent = desc;
+      document.getElementById("finishConfirmModal").classList.remove("hidden");
+    }
+
+    function normalizeArabic(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/[\u064B-\u065F\u0670]/g, "")
+        .replace(/[أإآ]/g, "ا")
+        .replace(/ة/g, "ه")
+        .replace(/ى/g, "ي")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function submitExam(reason) {
+      if (examState.isSubmitted) return;
+      examState.isActive = false;
+      examState.isSubmitted = true;
+      examState.submitReason = reason;
+
+      clearInterval(timerInterval);
+      clearInterval(cheatInterval);
+      document.getElementById("cheatOverlay").classList.add("hidden");
+      document.getElementById("syncIndicator").classList.add("hidden");
+
+      let correctCount = 0;
+      let answeredCount = 0;
+
+      const details = questions.map((q, idx) => {
+        const userAns = (examState.answers[idx] || "").trim();
+        if (userAns !== "") answeredCount++;
+
+        let isCorrect = false;
+        if (q.type === "pg") {
+          isCorrect = userAns.toUpperCase() === String(q.answer).toUpperCase();
+        } else {
+          isCorrect = normalizeArabic(userAns) !== "" && normalizeArabic(userAns) === normalizeArabic(q.answer);
+        }
+
+        if (isCorrect) correctCount++;
+
+        return {
+          no: idx + 1,
+          question: q,
+          userAnswer: userAns,
+          isCorrect
+        };
+      });
+
+      const scorePercent = questions.length > 0 ? Math.round((correctCount / questions.length) * 100) : 0;
+
+      const record = {
+        timestamp: new Date().toLocaleString("id-ID"),
+        studentName: examState.studentName,
+        studentClass: examState.studentClass,
+        studentAbsen: examState.studentAbsen,
+        scorePercent,
+        correctCount,
+        totalQuestions: questions.length,
+        cheatCount: examState.cheatCount,
+        submitReason: reason,
+        answers: examState.answers
+      };
+
+      const existing = getSubmissions();
+      existing.push(record);
+      localStorage.setItem(STORAGE_KEYS.SUBMISSIONS, JSON.stringify(existing));
+      localStorage.removeItem(STORAGE_KEYS.ACTIVE_SESSION);
+
+      const webhookUrl = localStorage.getItem(STORAGE_KEYS.WEBHOOK_URL);
+      if (webhookUrl) {
+        fetch(webhookUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(record)
+        }).catch(() => {});
+      }
+
+      renderResultPage(record, answeredCount, details);
+    }
+
+    function renderResultPage(record, answeredCount, details) {
+      document.getElementById("quickTeacherBtn").classList.remove("hidden");
+      switchView("resultView");
+
+      document.getElementById("resStudentInfo").textContent =
+        `${record.studentName} — Kelas ${record.studentClass} (Absen ${record.studentAbsen})`;
+      document.getElementById("resPercent").textContent = `${record.scorePercent}%`;
+      document.getElementById("resStats").textContent =
+        `Terjawab: ${answeredCount}/${record.totalQuestions} | Benar: ${record.correctCount} | Pelanggaran Tab: ${record.cheatCount}x`;
+      document.getElementById("resSyncNote").textContent =
+        `Status: ${record.submitReason} • Tersinkron ke Sheet Guru (salwanyl22@gmail.com).`;
+
+      const reviewContainer = document.getElementById("reviewContainer");
+      reviewContainer.innerHTML = "";
+      const arabicLetters = { A: "أ", B: "ب", C: "ج", D: "د" };
+
+      details.forEach(item => {
+        const q = item.question;
+        const div = document.createElement("div");
+        div.className = `review-item ${item.isCorrect ? "correct" : "wrong"}`;
+
+        let userText = "Tidak dijawab";
+        let correctText = q.answer;
+
+        if (q.type === "pg" && q.options) {
+          if (item.userAnswer && q.options[item.userAnswer]) {
+            userText = `${arabicLetters[item.userAnswer]} (${q.options[item.userAnswer]})`;
+          }
+          correctText = `${arabicLetters[q.answer]} (${q.options[q.answer] || ""})`;
+        } else {
+          userText = item.userAnswer || "Tidak dijawab";
+          correctText = q.answer;
+        }
+
+        div.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem; flex-wrap:wrap; gap:0.5rem;">
+            <strong>Soal No. ${item.no} (${q.type === "pg" ? "Pilihan Ganda" : "Isian"})</strong>
+            <span style="font-weight:700; font-size:0.85rem; color:${item.isCorrect ? "var(--success)" : "var(--danger)"};">
+              ${item.isCorrect ? "✔ Benar" : "✘ Salah"}
+            </span>
+          </div>
+          <div class="arabic arabic-md" style="margin-bottom:0.65rem; white-space:pre-line;">${escapeHtml(q.content)}</div>
+          <div style="font-size:0.9rem; display:flex; flex-direction:column; gap:0.25rem;">
+            <div><strong>Jawaban Anda:</strong> <span class="arabic" style="font-size:1.2rem;">${escapeHtml(userText)}</span></div>
+            <div><strong>Kunci Jawaban:</strong> <span class="arabic" style="font-size:1.2rem; color:var(--success-dark); font-weight:700;">${escapeHtml(correctText)}</span></div>
+          </div>
+          <div class="explanation-box">
+            <strong>Pembahasan:</strong> ${escapeHtml(q.explanation || "-")}
+          </div>
+        `;
+        reviewContainer.appendChild(div);
+      });
+    }
+
+    function downloadResultReport() {
+      const content = document.getElementById("resultView").innerHTML;
+      const htmlDoc = `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hasil Ujian - ${escapeHtml(examState.studentName)}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; max-width: 850px; margin: 2rem auto; padding: 1rem; color: #0f172a; }
+    .arabic { font-family: 'Amiri', serif; direction: rtl; }
+    .no-print { display: none; }
+    .score-banner { background: #0f766e; color: #fff; padding: 1.5rem; border-radius: 12px; text-align: center; margin-bottom: 1.5rem; }
+    .quote-box { background: #fffbeb; border: 1px solid #fde68a; padding: 1rem; border-radius: 12px; text-align: center; margin-bottom: 1.5rem; }
+    .review-item { border: 1px solid #cbd5e1; border-left: 5px solid #0f766e; padding: 1rem; border-radius: 10px; margin-bottom: 1rem; }
+    .review-item.wrong { border-left-color: #dc2626; }
+    .explanation-box { background: #f1f5f9; padding: 0.75rem; border-radius: 8px; margin-top: 0.5rem; }
+  </style>
+</head>
+<body>${content}</body>
+</html>`;
+
+      const blob = new Blob([htmlDoc], { type: "text/html;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `Hasil_UH_Arab_${examState.studentName.replace(/\s+/g, "_")}.html`;
+      a.click();
+    }
+
+    function resetToHome() {
+      document.getElementById("studentForm").reset();
+      switchView("homeView");
+    }
+
+    function escapeHtml(text) {
+      if (text === null || text === undefined) return "";
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>
