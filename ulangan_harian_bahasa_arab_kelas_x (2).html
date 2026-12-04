@@ -800,7 +800,7 @@
 </head>
 <body>
 
-  <!-- TOP BAR (Tulisan Arab tanpa harakat) -->
+  <!-- TOP BAR -->
   <header class="topbar">
     <div class="brand">
       <div>
@@ -814,7 +814,7 @@
     </div>
   </header>
 
-  <!-- VIEW 1: HOME PAGE / COVER (Semua tulisan Arab tanpa harakat) -->
+  <!-- VIEW 1: HOME PAGE / COVER -->
   <main id="homeView" class="home-container fade-in">
     <section class="card exam-hero">
       <span class="hero-arabic arabic">الاختبار اليومي للغة العربية</span>
@@ -981,11 +981,11 @@
         <div style="flex:1; min-width:260px;">
           <strong style="font-size:0.92rem;">Integrasi Google Sheet Webhook (salwanyl22@gmail.com)</strong>
           <p style="font-size:0.8rem; color:var(--text-muted);">
-            Otomatis menyimpan jawaban real-time ke penyimpanan lokal dan mengirim rekap otomatis ke URL Google Apps Script Web App (opsional).
+            Otomatis menyimpan jawaban real-time ke penyimpanan lokal dan mengirim rekap otomatis ke URL Google Apps Script Web App.
           </p>
         </div>
         <div style="display:flex; gap:0.5rem; flex:1.2; min-width:280px;">
-          <input type="url" id="webhookUrlInput" class="form-control" placeholder="Tempel URL Google Apps Script Web App (opsional)..." />
+          <input type="url" id="webhookUrlInput" class="form-control" placeholder="Tempel URL Google Apps Script Web App..." />
           <button class="btn btn-primary" type="button" onclick="saveWebhookUrl()">Simpan URL</button>
         </div>
       </div>
@@ -997,7 +997,7 @@
     <div id="teacherQuestionList"></div>
   </main>
 
-  <!-- MODAL: TEACHER PASSWORD (Pengecoh 112233, Password asli 22206) -->
+  <!-- MODAL: TEACHER PASSWORD -->
   <div id="teacherLoginModal" class="modal-backdrop hidden">
     <div class="modal-box fade-in">
       <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:0.35rem;">🔐 Akses Guru</h3>
@@ -1146,6 +1146,8 @@
        1. KONFIGURASI & BANK SOAL DEFAULT (15 SOAL: 10 PG + 5 ISIAN)
        ========================================================================= */
     const TEACHER_SECRET_CODE = "22206";
+    const DEFAULT_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxrT05FPpYDJvpPEMlBxicN1lwvfy3_V71MkumsY1S26pFmG3EteW6qNyUYFryvgGqNcA/exec";
+
     const STORAGE_KEYS = {
       QUESTIONS: "uh_arab_x_questions_v5",
       SUBMISSIONS: "uh_arab_x_submissions_v5",
@@ -1418,7 +1420,7 @@
     window.addEventListener("DOMContentLoaded", () => {
       loadQuestionsFromStorage();
       updateCoverMeta();
-      const savedWebhook = localStorage.getItem(STORAGE_KEYS.WEBHOOK_URL) || "";
+      const savedWebhook = localStorage.getItem(STORAGE_KEYS.WEBHOOK_URL) || DEFAULT_SHEET_WEBHOOK_URL;
       const webhookInput = document.getElementById("webhookUrlInput");
       if (webhookInput) webhookInput.value = savedWebhook;
     });
@@ -1494,7 +1496,7 @@
     }
 
     /* =========================================================================
-       4. AKSES GURU & MANAJEMEN SOAL (PASSWORD ASLI: 22206, PENGECOH: 112233)
+       4. AKSES GURU & MANAJEMEN SOAL
        ========================================================================= */
     function openTeacherLogin() {
       const input = document.getElementById("teacherPassInput");
@@ -1775,7 +1777,8 @@
         `"${(s.submitReason || "").replace(/"/g, '""')}"`
       ].join(","));
 
-      const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+      const csvContent = "﻿" + [headers.join(","), ...rows].join("
+");
       const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
       const link = document.createElement("a");
       link.href = URL.createObjectURL(blob);
@@ -1891,7 +1894,6 @@
       diffBadge.textContent = q.difficulty || "MUDAH";
       diffBadge.className = `diff-badge diff-${q.difficulty || "MUDAH"}`;
 
-      // Media (Gambar / Audio MP3 dengan encodeURI untuk nama berspasi / TTS Cadangan)
       const mediaBox = document.getElementById("qMediaContainer");
       mediaBox.innerHTML = "";
       let hasMedia = false;
@@ -1945,10 +1947,8 @@
         mediaBox.classList.add("hidden");
       }
 
-      // Konten Soal
       document.getElementById("qContent").textContent = q.content;
 
-      // Area Jawaban
       const answerArea = document.getElementById("qAnswerContainer");
       answerArea.innerHTML = "";
       const savedVal = examState.answers[index] || "";
@@ -1986,7 +1986,6 @@
         });
       }
 
-      // Navigasi tombol footer
       document.getElementById("prevBtn").disabled = index === 0;
       const nextBtn = document.getElementById("nextBtn");
       if (index === questions.length - 1) {
@@ -2117,7 +2116,7 @@
     function normalizeArabic(str) {
       if (!str) return "";
       return String(str)
-        .replace(/[\u064B-\u065F\u0670]/g, "")
+        .replace(/[ً-ٰٟ]/g, "")
         .replace(/[أإآ]/g, "ا")
         .replace(/ة/g, "ه")
         .replace(/ى/g, "ي")
@@ -2162,9 +2161,10 @@
 
       const scorePercent = questions.length > 0 ? Math.round((correctCount / questions.length) * 100) : 0;
 
-    const record = {
+      const record = {
         timestamp: new Date().toLocaleString("id-ID"),
-        studentName: examState.studentName,
+        studentName: `${examState.studentName} (${examState.studentClass} - Absen ${examState.studentAbsen})`,
+        rawStudentName: examState.studentName,
         studentClass: examState.studentClass,
         studentAbsen: examState.studentAbsen,
         scorePercent,
@@ -2184,8 +2184,7 @@
       localStorage.setItem(STORAGE_KEYS.SUBMISSIONS, JSON.stringify(existing));
       localStorage.removeItem(STORAGE_KEYS.ACTIVE_SESSION);
 
-      const defaultWebhookUrl = "https://script.google.com/macros/s/AKfycbxrT05FPpYDJvpPEMlBxicN1lwvfy3_V71MkumsY1S26pFmG3EteW6qNyUYFryvgGqNcA/exec";
-      const webhookUrl = localStorage.getItem(STORAGE_KEYS.WEBHOOK_URL) || "https://script.google.com/macros/s/AKfycbxrT05FPpYDJvpPEMlBxicN1lwvfy3_V71MkumsY1S26pFmG3EteW6qNyUYFryvgGqNcA/exec";
+      const webhookUrl = localStorage.getItem(STORAGE_KEYS.WEBHOOK_URL) || DEFAULT_SHEET_WEBHOOK_URL;
       if (webhookUrl) {
         fetch(webhookUrl, {
           method: "POST",
@@ -2195,12 +2194,16 @@
         }).catch(() => {});
       }
 
+      renderResultPage(record, answeredCount, details);
+    }
+
     function renderResultPage(record, answeredCount, details) {
       document.getElementById("quickTeacherBtn").classList.remove("hidden");
       switchView("resultView");
 
+      const displayName = record.rawStudentName || record.studentName;
       document.getElementById("resStudentInfo").textContent =
-        `${record.studentName} — Kelas ${record.studentClass} (Absen ${record.studentAbsen})`;
+        `${displayName} — Kelas ${record.studentClass} (Absen ${record.studentAbsen})`;
       document.getElementById("resPercent").textContent = `${record.scorePercent}%`;
       document.getElementById("resStats").textContent =
         `Terjawab: ${answeredCount}/${record.totalQuestions} | Benar: ${record.correctCount} | Pelanggaran Tab: ${record.cheatCount}x`;
