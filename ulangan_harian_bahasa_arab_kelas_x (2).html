@@ -2185,7 +2185,7 @@
       localStorage.removeItem(STORAGE_KEYS.ACTIVE_SESSION);
 
       const defaultWebhookUrl = "https://script.google.com/macros/s/AKfycbxrT05FPpYDJvpPEMlBxicN1lwvfy3_V71MkumsY1S26pFmG3EteW6qNyUYFryvgGqNcA/exec";
-      const webhookUrl = localStorage.getItem(STORAGE_KEYS.WEBHOOK_URL) || defaultWebhookUrl;
+      const webhookUrl = localStorage.getItem(STORAGE_KEYS.WEBHOOK_URL) || "https://script.google.com/macros/s/AKfycbxrT05FPpYDJvpPEMlBxicN1lwvfy3_V71MkumsY1S26pFmG3EteW6qNyUYFryvgGqNcA/exec";
       if (webhookUrl) {
         fetch(webhookUrl, {
           method: "POST",
