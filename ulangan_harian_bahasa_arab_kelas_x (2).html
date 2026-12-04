@@ -2162,16 +2162,20 @@
 
       const scorePercent = questions.length > 0 ? Math.round((correctCount / questions.length) * 100) : 0;
 
-      const record = {
+    const record = {
         timestamp: new Date().toLocaleString("id-ID"),
         studentName: examState.studentName,
         studentClass: examState.studentClass,
         studentAbsen: examState.studentAbsen,
         scorePercent,
+        score: scorePercent,
         correctCount,
+        answeredCount,
         totalQuestions: questions.length,
         cheatCount: examState.cheatCount,
+        violations: examState.cheatCount,
         submitReason: reason,
+        reason,
         answers: examState.answers
       };
 
@@ -2180,7 +2184,8 @@
       localStorage.setItem(STORAGE_KEYS.SUBMISSIONS, JSON.stringify(existing));
       localStorage.removeItem(STORAGE_KEYS.ACTIVE_SESSION);
 
-      const webhookUrl = localStorage.getItem(STORAGE_KEYS.WEBHOOK_URL);
+      const defaultWebhookUrl = "https://script.google.com/macros/s/AKfycbxrT05FPpYDJvpPEMlBxicN1lwvfy3_V71MkumsY1S26pFmG3EteW6qNyUYFryvgGqNcA/exec";
+      const webhookUrl = localStorage.getItem(STORAGE_KEYS.WEBHOOK_URL) || defaultWebhookUrl;
       if (webhookUrl) {
         fetch(webhookUrl, {
           method: "POST",
@@ -2189,9 +2194,6 @@
           body: JSON.stringify(record)
         }).catch(() => {});
       }
-
-      renderResultPage(record, answeredCount, details);
-    }
 
     function renderResultPage(record, answeredCount, details) {
       document.getElementById("quickTeacherBtn").classList.remove("hidden");
